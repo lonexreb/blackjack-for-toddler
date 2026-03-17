@@ -1,0 +1,24 @@
+{
+  "name": "Card Fun! Learn Blackjack",
+  "short_name": "Card Fun!",
+  "description": "A toddler-friendly Blackjack game to learn numbers and addition",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fcb69f",
+  "theme_color": "#fcb69f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
