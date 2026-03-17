@@ -1,9 +1,8 @@
 <div align="center">
 
-# 🃏 Card Fun! — Blackjack for Toddlers
+<img src="public/banner.svg" alt="Card Fun! — Blackjack Learning Game for Kids" width="100%"/>
 
-### A colorful, toddler-friendly Blackjack game that teaches young children numbers, addition, and basic card concepts.
-
+<br/>
 <br/>
 
 ![React](https://img.shields.io/badge/React_18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -13,13 +12,14 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/%F0%9F%8E%AF_Ages-2--6-FF4757?style=for-the-badge" alt="Ages 2-6"/>
+<img src="https://img.shields.io/badge/%F0%9F%8E%AF_Ages-4--8-FF4757?style=for-the-badge" alt="Ages 4-8"/>
 <img src="https://img.shields.io/badge/%F0%9F%93%B1_Mobile-First-2ED573?style=for-the-badge" alt="Mobile First"/>
 <img src="https://img.shields.io/badge/%F0%9F%94%8A_Sound-Effects-FFA502?style=for-the-badge" alt="Sound Effects"/>
+<img src="https://img.shields.io/badge/%E2%AD%90_5-Levels-6c5ce7?style=for-the-badge" alt="5 Levels"/>
 
 ---
 
-**Deal cards. Add numbers. Beat the dealer. Celebrate with confetti!**
+**Deal cards. Solve puzzles. Earn stars. Level up!**
 
 </div>
 
@@ -27,14 +27,18 @@
 
 ## Features
 
+- **5 Progressive Levels** — from Number Pals (cards 2-5) to Blackjack Pro (full deck with Aces)
+- **4 Mini-Puzzle Types** — number recognition, addition, comparison, and missing number puzzles after every round
+- **Star & Badge Rewards** — earn stars for wins, blackjacks, puzzles, and streaks; unlock 6 achievement badges
+- **Unlockable Card Backs** — 5 cosmetic themes (Purple, Rainbow, Space, Ocean, Jungle) earned with stars
+- **Adaptive Difficulty** — rolling 10-round performance window adjusts hints, puzzle options, and dealer behavior
 - **Learn Numbers & Addition** — visual math breakdowns show each card's value with animated `+` and `=` signs
 - **Card Flip & Deal Animations** — smooth CSS 3D flip on dealer reveal and slide-in on deal
-- **Synthesized Sound Effects** — Web Audio API creates deal taps, hit sounds, flip swooshes, win chimes, and loss tones (no audio files needed)
+- **Synthesized Sound Effects** — Web Audio API creates deal taps, hit sounds, flip swooshes, win/lose chimes, and puzzle feedback
 - **Haptic Feedback** — gentle vibration on Android devices for every action
-- **Confetti Celebrations** — burst of colorful confetti on every win
-- **Persistent Scores** — win/loss record saved to localStorage across sessions
+- **Confetti & Star Burst Celebrations** — burst effects on wins and correct puzzle answers
+- **Persistent Progress** — stars, badges, level, streak, and card back saved to localStorage
 - **Mute Toggle** — sound preference remembered between visits
-- **Suit Guide** — toggleable reference card teaching Hearts, Diamonds, Clubs, and Spades
 - **Child-Safe** — no gambling language, no real money, just learning fun
 - **Installable PWA** — add to home screen on any device
 - **iOS Native Ready** — Capacitor config included for App Store deployment
@@ -61,12 +65,26 @@ npm run preview
 
 ## How to Play
 
-1. **Deal** — tap the deal button to get 2 cards each
-2. **Add Up** — watch the visual math show your total
-3. **Hit or Stand** — take another card or keep your hand
-4. **Beat the Dealer** — get closer to 21 without going over!
+1. **Choose a Level** — pick from 5 levels on the home screen
+2. **Deal** — tap the deal button to get 2 cards each
+3. **Add Up** — watch the visual math show your total
+4. **Hit or Stand** — take another card or keep your hand
+5. **Solve a Puzzle** — answer a math puzzle for bonus stars
+6. **Earn Rewards** — collect stars, unlock badges, and level up!
 
 > **Tip for little ones:** Stay between **17–20** for the best chance to win!
+
+<br/>
+
+## Levels
+
+| Level | Name | Unlock | Deck | Special |
+|-------|------|--------|------|---------|
+| 1 | Number Pals | Start | 2-5 | Target=15, auto-stand at 12 |
+| 2 | Adding Up! | 5 stars | 2-8 | Max 3 cards |
+| 3 | Card Explorer | 15 stars | 2-10 | Normal rules with hints |
+| 4 | Face Card Fun | 30 stars | Full (no Aces) | J/Q/K = 10 |
+| 5 | Blackjack Pro | 50 stars | Full deck | Aces = 11 or 1 |
 
 <br/>
 
@@ -84,7 +102,7 @@ npx cap open ios      # Open in Xcode to build/run
 
 | Layer | Technology |
 |-------|-----------|
-| **UI** | React 18 (single-file component) |
+| **UI** | React 18 (multi-file component architecture) |
 | **Build** | Vite 6 |
 | **Styling** | Inline styles + CSS keyframe animations |
 | **Sound** | Web Audio API (synthesized, zero external files) |
@@ -97,17 +115,26 @@ npx cap open ios      # Open in Xcode to build/run
 ## Project Structure
 
 ```
-blackjack-for-toddler/
-├── src/
-│   ├── App.jsx          # Entire game — logic, UI, animations, sounds
-│   └── main.jsx         # React entry point
-├── public/
-│   ├── sw.js            # Service worker (offline support)
-│   ├── manifest.json    # PWA manifest
-│   └── icon-*.png       # App icons
-├── index.html           # Entry HTML with PWA meta tags
-├── vite.config.js       # Vite config
-└── capacitor.config.ts  # iOS native config
+src/
+├── main.jsx                # React entry point
+├── App.jsx                 # Screen router + global state
+├── constants.js            # Game data, levels, badges, card backs
+├── hooks/
+│   ├── useSounds.js        # Web Audio synthesized sounds
+│   ├── useGameState.js     # Blackjack deal/hit/stand logic
+│   └── useProgress.js      # Stars, badges, adaptive difficulty
+├── components/
+│   ├── CardSprite.jsx      # Playing card with unlockable backs
+│   ├── Confetti.jsx        # Win celebration particles
+│   ├── StarBurst.jsx       # Puzzle reward animation
+│   ├── AddRow.jsx          # Visual addition breakdown
+│   ├── SuitGuide.jsx       # Card reference guide
+│   └── GlobalStyles.jsx    # CSS keyframes + base styles
+└── screens/
+    ├── HomeScreen.jsx      # Level select, badges, card backs
+    ├── GameScreen.jsx      # Blackjack gameplay
+    ├── PuzzleScreen.jsx    # 4 mini-puzzle types
+    └── RewardScreen.jsx    # Stars tally + badge reveals
 ```
 
 <br/>
@@ -117,7 +144,7 @@ blackjack-for-toddler/
 | Color | Hex | Usage |
 |-------|-----|-------|
 | 🔴 Red | `#FF4757` | Hearts, bust, losses |
-| 🟠 Orange | `#FFA502` | Diamonds, dealing, highlights |
+| 🟠 Orange | `#FFA502` | Stars, dealing, highlights |
 | 🟢 Green | `#2ED573` | Wins, stand button |
 | 🔵 Blue | `#1E90FF` | Player total, info |
 | 🟣 Purple | `#6c5ce7` | Card backs, ties |

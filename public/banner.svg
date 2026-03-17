@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffecd2"/>
+      <stop offset="45%" style="stop-color:#fcb69f"/>
+      <stop offset="100%" style="stop-color:#a1c4fd"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c5ce7"/>
+      <stop offset="100%" style="stop-color:#a29bfe"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA502"/>
+      <stop offset="100%" style="stop-color:#FF6B35"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2ED573"/>
+      <stop offset="100%" style="stop-color:#00b894"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.15"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="320" rx="24" fill="url(#bg)"/>
+
+  <!-- Decorative dots -->
+  <circle cx="60" cy="40" r="6" fill="#FFA502" opacity="0.3"/>
+  <circle cx="840" cy="50" r="8" fill="#FF4757" opacity="0.25"/>
+  <circle cx="100" cy="280" r="5" fill="#2ED573" opacity="0.3"/>
+  <circle cx="800" cy="270" r="7" fill="#6c5ce7" opacity="0.25"/>
+  <circle cx="450" cy="30" r="4" fill="#1E90FF" opacity="0.3"/>
+  <circle cx="750" cy="300" r="5" fill="#FFA502" opacity="0.2"/>
+  <circle cx="150" cy="50" r="4" fill="#FF6B81" opacity="0.25"/>
+
+  <!-- Card 1: face-down (left) -->
+  <g transform="translate(80, 90) rotate(-12)" filter="url(#shadow)">
+    <rect width="72" height="108" rx="14" fill="url(#card1)" stroke="white" stroke-width="3"/>
+    <text x="36" y="62" text-anchor="middle" font-size="32" fill="white">🎴</text>
+  </g>
+
+  <!-- Card 2: 7 of Hearts -->
+  <g transform="translate(140, 75) rotate(-4)" filter="url(#shadow)">
+    <rect width="72" height="108" rx="14" fill="white" stroke="white" stroke-width="3"/>
+    <text x="14" y="24" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="900" fill="#FF4757">7</text>
+    <text x="14" y="38" font-size="12" fill="#FF4757">♥</text>
+    <text x="36" y="70" text-anchor="middle" font-size="34" fill="#FF4757">♥</text>
+  </g>
+
+  <!-- Card 3: King of Spades -->
+  <g transform="translate(200, 80) rotate(3)" filter="url(#shadow)">
+    <rect width="72" height="108" rx="14" fill="white" stroke="white" stroke-width="3"/>
+    <text x="14" y="24" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="900" fill="#2d3436">K</text>
+    <text x="14" y="38" font-size="12" fill="#2d3436">♠</text>
+    <text x="36" y="70" text-anchor="middle" font-size="34" fill="#2d3436">♠</text>
+  </g>
+
+  <!-- Card 4: Ace of Diamonds -->
+  <g transform="translate(680, 85) rotate(8)" filter="url(#shadow)">
+    <rect width="72" height="108" rx="14" fill="white" stroke="white" stroke-width="3"/>
+    <text x="14" y="24" font-family="'Segoe UI',sans-serif" font-size="16" font-weight="900" fill="#FF6B35">A</text>
+    <text x="14" y="38" font-size="12" fill="#FF6B35">♦</text>
+    <text x="36" y="70" text-anchor="middle" font-size="34" fill="#FF6B35">♦</text>
+  </g>
+
+  <!-- Card 5: face-down (right) -->
+  <g transform="translate(740, 95) rotate(14)" filter="url(#shadow)">
+    <rect width="72" height="108" rx="14" fill="url(#card1)" stroke="white" stroke-width="3"/>
+    <text x="36" y="62" text-anchor="middle" font-size="32" fill="white">🎴</text>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="115" text-anchor="middle" font-family="'Fredoka One','Nunito',sans-serif" font-size="48" font-weight="900" fill="#2d3436" filter="url(#glow)">
+    Card Fun!
+  </text>
+  <text x="450" y="115" text-anchor="middle" font-family="'Fredoka One','Nunito',sans-serif" font-size="48" font-weight="900" fill="#2d3436">
+    Card Fun!
+  </text>
+
+  <!-- Subtitle -->
+  <text x="450" y="152" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="20" font-weight="800" fill="#636e72">
+    Blackjack Learning Game for Kids
+  </text>
+
+  <!-- Stars row -->
+  <text x="350" y="182" font-size="18" fill="#FFA502">⭐</text>
+  <text x="390" y="182" font-size="18" fill="#FFA502">⭐</text>
+  <text x="430" y="182" font-size="18" fill="#FFA502">⭐</text>
+  <text x="470" y="182" font-size="18" fill="#FFA502">⭐</text>
+  <text x="510" y="182" font-size="18" fill="#FFA502">⭐</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(145, 210)">
+    <rect width="130" height="36" rx="18" fill="url(#btnGrad)" filter="url(#shadow)"/>
+    <text x="65" y="24" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="800" fill="white">5 Levels</text>
+  </g>
+  <g transform="translate(295, 210)">
+    <rect width="130" height="36" rx="18" fill="#FF4757" filter="url(#shadow)"/>
+    <text x="65" y="24" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="800" fill="white">4 Puzzle Types</text>
+  </g>
+  <g transform="translate(445, 210)">
+    <rect width="130" height="36" rx="18" fill="url(#greenGrad)" filter="url(#shadow)"/>
+    <text x="65" y="24" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="800" fill="white">Earn Badges</text>
+  </g>
+  <g transform="translate(595, 210)">
+    <rect width="130" height="36" rx="18" fill="#6c5ce7" filter="url(#shadow)"/>
+    <text x="65" y="24" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="13" font-weight="800" fill="white">Ages 4-8</text>
+  </g>
+
+  <!-- Bottom tagline -->
+  <text x="450" y="290" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="16" font-weight="700" fill="#636e72" opacity="0.7">
+    Deal cards. Solve puzzles. Earn stars. Level up!
+  </text>
+</svg>
